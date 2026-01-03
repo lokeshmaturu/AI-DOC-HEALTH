@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <style>
+        /* Navigation bar styles */
+        .vertical-nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: #f8f9fa;
+            padding: 20px 10px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Button styles */
+        .nav-button {
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin: 8px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            width: 120px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            text-decoration: none;
+            display: block;
+        }
+        
+        /* Specific button colors */
+        .home-btn { background: #35e255; }
+        .contact-btn { background: #17a2b8; }
+        .service-btn { background: #ffc107; color: black; }
+        .more-btn { background: #dc3545; }
+        
+        /* Hover effects */
+        .nav-button:hover {
+            transform: translateX(10px);
+        }
+        
+        /* Animation for heading */
+        .main-heading {
+            transition: all 0.5s ease;
+            padding-left: 160px;
+        }
+        
+        .main-heading.enlarge {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+
+    <!-- Vertical Navigation -->
+    <div class="vertical-nav">
+        <a href="http://127.0.0.1:5500/AI_Doc_Health/screen1.html" class="nav-button home-btn" onclick="animateHeading()">Home</a>
+        <a href="#" class="nav-button contact-btn" onclick="animateHeading()">Contact</a>
+        <a href="#" class="nav-button service-btn" onclick="animateHeading()">Service</a>
+        <a href="#" class="nav-button more-btn" onclick="animateHeading()">More</a>
+    </div>
+
+    <!-- Main Content (shifted right to accommodate nav) -->
+    <div style="margin-left: 160px; padding: 20px;">
+        <!-- Centered Heading - Fixed background-color syntax -->
+        <h1 class="main-heading" style="background-color: rgb(38, 38, 174); color: white; padding: 20px; margin: 0 0 20px 0; text-align: center;">
+            Health Care System
+        </h1>
+
+        <hr style="width: 80%; border: 1px solid #ccc;">
+
+        <h2 style="color: #333; text-align: center;">Login Page</h2>
+        
+        <!-- Form with proper action and submission handling -->
+        <form id="healthForm" style="background: white; padding: 20px; width: 50%; margin: auto; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);">
+
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                <label for="username" style="width: 120px; font-weight: bold;">Name:</label>
+                <input type="text" id="username" placeholder="Enter name" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;" required>
+            </div>
+
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                <label for="phone" style="width: 120px; font-weight: bold;">Phone Number:</label>
+                <input type="text" id="phone" placeholder="Enter phone number" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;" required>
+            </div>
+
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                <label for="email" style="width: 120px; font-weight: bold;">Email:</label>
+                <input type="email" id="email" placeholder="Enter email" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;" required>
+            </div>
+
+            <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                <label for="age" style="width: 120px; font-weight: bold;">Age:</label>
+                <input type="number" id="age" placeholder="Enter age" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;" required>
+            </div>
+
+            <!-- Gender Selection - Fixed radio button syntax -->
+            <div style="text-align: left; margin-bottom: 15px;">
+                <label style="font-weight: bold;">Choose Your Gender:</label><br>
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">Male</label>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">Female</label>
+            </div>
+
+            <!-- Symptoms Section with Image beside it -->
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                
+                <!-- Symptoms Section -->
+                <div style="text-align: left; flex: 1; padding-right: 20px;">
+
+                    <label style="font-weight: bold;">Enter your Weight</label><br>
+                    <input type="number" id="weight" placeholder="weight in Kg's">
+                    <br><br>
+                    <label style="font-weight: bold;" >Select Blood Group:</label><br>
+                    <select>
+                        <option value="A+ group">Blood Group</option>
+                        <option value="A+ group">A+</option>
+                        <option value="A- group">A-</option>
+                        <option value="B+ group">B+</option>
+                        <option value="B- group">B-</option>
+                        <option value="AB+group">AB+</option>
+                        <option value="AB-group">AB-</option>
+                        <option value="O+group">O+</option>
+                        <option value="O-group">O-</option>
+                    </select>
+                    <br><br>
+
+                    <label></label><br>
+                    <br><br>
+                </div>
+
+                <!-- Image for Symptoms -->
+                <div>
+                    <img src="https://st2.depositphotos.com/1022214/5609/i/450/depositphotos_56095077-stock-photo-symptoms.jpg" 
+                         alt="Symptoms Image" width="300" height="200" 
+                         style="border-radius: 10px; box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);">
+                </div>
+            </div>
+
+            <!-- Submit Button - Proper form submission -->
+            <div style="text-align: center; margin-top: 20px;">
+                <button type="submit" onclick="http://127.0.0.1:5500/AI_Doc_Health/screen3.html" style="background-color: #4a6fa5; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function animateHeading() {
+            const heading = document.querySelector('.main-heading');
+            heading.classList.add('enlarge');
+            
+            // Reset animation after 1 second
+            setTimeout(() => {
+                heading.classList.remove('enlarge');
+            }, 1000);
+        }
+
+        // Form submission handling
+        document.getElementById('healthForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Validate form
+            const requiredFields = ['username', 'phone', 'email', 'age', 'gender'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const element = document.querySelector(`[name="${field}"]`);
+                if ((element && !element.value) || 
+                    (element && element.type === 'radio' && !document.querySelector(`[name="${field}"]:checked`))) {
+                    isValid = false;
+                    element.style.borderColor = 'red';
+                }
+            });
+            
+            if (isValid) {
+                // Form is valid - navigate to next page
+                window.location.href = 'http://localhost:5500/programs/project/screen3.html';
+            } else {
+                alert('Please fill in all required fields');
+            }
+        });
+    </script>
+</body>
+</html>

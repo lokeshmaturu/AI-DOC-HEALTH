@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SMARTPHONE </title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #9ec4ce;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .search-container {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .search-bar {
+            width: 100%;
+            max-width: 500px;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            background-color: rgb(234, 62, 151);
+            color:white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover {
+            background-color: #d0d0d0;
+        }
+        .filter-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+            display: flex;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 250px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-image img {
+            max-width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+        }
+        .product-details {
+            flex: 1;
+            padding: 15px;
+            border-left: 1px solid #eee;
+            border-right: 1px solid #eee;
+        }
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .stars {
+            color: #f39c12;
+            margin-right: 5px;
+        }
+        .rating-value {
+            font-weight: bold;
+            margin-right: 5px;
+        }
+        .reviews {
+            color: #7f8c8d;
+            font-size: 0.8rem;
+        }
+        .product-specs {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .product-specs div {
+            margin-bottom: 20px;
+        }
+        .product-price-comparison {
+            width: 300px;
+            padding: 15px;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .retailer {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .price {
+            font-weight: bold;
+        }
+        .lowest-price {
+            color: #27ae60;
+        }
+        .best-deal {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .best-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+        .view-site-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            width: 80%;
+            text-align: center;
+        }
+        .view-site-btn:hover {
+            background-color: #27ae60;
+        }
+        .last-updated {
+            text-align: right;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+        }
+        .no-data {
+            color: #95a5a6;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .product-card {
+                flex-direction: column;
+            }
+            .product-image {
+                width: 100%;
+                padding: 15px;
+            }
+            .product-details {
+                border-left: none;
+                border-right: none;
+                border-top: 1px solid #eee;
+                border-bottom: 1px solid #eee;
+            }
+            .product-price-comparison {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MOBILES</h1>
+        <div class="last-updated">Last updated: <span id="update-time"></span></div>
+
+        <div class="search-container">
+            <input type="text" class="search-bar" placeholder="Search for smartphones..." id="search-input">
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-brand="all">All Brands</button>
+            <button class="filter-btn" data-brand="samsung">Samsung</button>
+            <button class="filter-btn" data-brand="apple">Apple</button>
+            <button class="filter-btn" data-brand="oneplus">OnePlus</button>
+            <button class="filter-btn" data-brand="xiaomi">Xiaomi</button>
+            <button class="filter-btn" data-brand="realme">Realme</button>
+        </div>
+
+        <!-- Product Cards -->
+        <div id="product-container">
+            <!-- Samsung Galaxy S23 Ultra -->
+            <div class="product-card" data-brand="samsung">
+                <div class="product-image">
+                    <img src="images/71lD7eGdW-L.jpg" alt="Product Image">
+                </div>
+                
+                <div class="product-details">
+                    <div class="product-title">Samsung Galaxy S23 Ultra</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <div class="rating-value">4.8</div>
+                        <div class="reviews">(1,245 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.8" Dynamic AMOLED 2X, 120Hz</div>
+                        <div>200MP + 12MP + 10MP + 10MP cameras</div>
+                        <div>Snapdragon 8 Gen 2, 12GB RAM</div>
+                        <div>5000mAh battery, 45W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹84,499</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹1,61,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹1,23,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹1,19,999</div>
+                        <a href="https://amzn.in/d/dZqgC1w" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iPhone 15 Pro Max -->
+            <div class="product-card" data-brand="apple">
+                <div class="product-image">
+                    <img src="https://www.google.com/imgres?q=iphone%2015%20pro%20max&imgurl=https%3A%2F%2Fm.media-amazon.com%2Fimages%2FI%2F81fxjeu8fdL.AC_UF1000%2C1000_QL80.jpg&imgrefurl=https%3A%2F%2Fwww.amazon.in%2FApple-iPhone-Pro-Max-256%2Fdp%2FB0CHX1K2ZC&docid=j8aM2VPEHeJMOM&tbnid=LMOFs2Rhlh1aDM&vet=12ahUKEwiJq8a8r4GNAxXPd2wGHRv4LEwQM3oECBgQAA..i&w=806&h=1000&hcb=2&ved=2ahUKEwiJq8a8r4GNAxXPd2wGHRv4LEwQM3oECBgQAA" alt="iPhone 15 Pro Max">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">iPhone 15 Pro Max</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <div class="rating-value">4.9</div>
+                        <div class="reviews">(2,103 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.7" Super Retina XDR, 120Hz</div>
+                        <div>48MP + 12MP + 12MP triple camera</div>
+                        <div>A17 Pro chip, 8GB RAM</div>
+                        <div>4422mAh battery, 27W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹1,62,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹1,59,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹1,54,900</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹1,34,900</div>
+                        <a href="https://www.croma.com/apple-iphone-15-pro-max-512gb-blue-titanium-/p/300824?utm_source=google&utm_medium=ps&utm_campaign=Sok_Standard_Shopping_CatchAll&gad_source=1&gad_campaignid=22425211110&gbraid=0AAAAADv7K35Q1W-f9O3VLpqbZDM-f7_Ru&gclid=CjwKCAjwq7fABhB2EiwAwk-YbPDq30Qb_zEYqsiVfMNdB_XC0rpq3DaabniEORqMUbYSixT6nZ0s0hoCS28QAvD_BwE " class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OnePlus 11 5G -->
+            <div class="product-card" data-brand="oneplus">
+                <div class="product-image">
+                    <img src="D:\price\mobile10.jpg" alt="OnePlus 11 5G">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">OnePlus 11 5G</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.6</div>
+                        <div class="reviews">(987 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.7" Fluid AMOLED, 120Hz</div>
+                        <div>50MP + 48MP + 32MP triple camera</div>
+                        <div>Snapdragon 8 Gen 2, 16GB RAM</div>
+                        <div>5000mAh battery, 100W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹56,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹57,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹58,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹56,999</div>
+                        <a href=https://amzn.in/d/6EKNrkz class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Xiaomi 13 Pro -->
+            <div class="product-card" data-brand="xiaomi">
+                <div class="product-image">
+                    <img src="D:\price\mobile15.jpg" alt="Xiaomi 13 Pro">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Xiaomi 13 Pro</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.5</div>
+                        <div class="reviews">(756 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.73" AMOLED, 120Hz</div>
+                        <div>50MP + 50MP + 50MP triple camera</div>
+                        <div>Snapdragon 8 Gen 2, 12GB RAM</div>
+                        <div>4820mAh battery, 120W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹79,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹76,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹79,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹76,999</div>
+                        <a href="https://dl.flipkart.com/s/nU9mkgNNNN" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realme GT 2 Pro -->
+            <div class="product-card" data-brand="realme">
+                <div class="product-image">
+                    <img src="D:\price\mobile17.jpg" alt="Realme GT 2 Pro">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Realme GT 2 Pro</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.3</div>
+                        <div class="reviews">(642 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.7" AMOLED, 120Hz</div>
+                        <div>50MP + 50MP + 2MP triple camera</div>
+                        <div>Snapdragon 8 Gen 1, 12GB RAM</div>
+                        <div>5000mAh battery, 65W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹39,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹41,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹42,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹39,999</div>
+                        <a href="https://amzn.in/d/7ih7TVS"class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samsung Galaxy Z Fold 5 -->
+            <div class="product-card" data-brand="samsung">
+                <div class="product-image">
+                    <img src="D:\price\mobile3.jpg"alt="Samsung Galaxy Z Fold 5">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Samsung Galaxy Z Fold 5</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <div class="rating-value">4.7</div>
+                        <div class="reviews">(892 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>7.6" Dynamic AMOLED 2X, 120Hz</div>
+                        <div>50MP + 12MP + 10MP triple camera</div>
+                        <div>Snapdragon 8 Gen 2, 12GB RAM</div>
+                        <div>4400mAh battery, 25W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹1,54,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹1,49,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price no-data">Not available</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹1,49,999</div>
+                        <a href="https://dl.flipkart.com/s/KmBbNIuuuN" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iPhone 15 -->
+            <div class="product-card" data-brand="apple">
+                <div class="product-image">
+                    <img src="D:\price\mobile6.jpg"alt="iPhone 15">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">iPhone 15</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <div class="rating-value">4.8</div>
+                        <div class="reviews">(1,532 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.1" Super Retina XDR, 60Hz</div>
+                        <div>48MP + 12MP dual camera</div>
+                        <div>A16 Bionic, 6GB RAM</div>
+                        <div>3349mAh battery, 20W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹79,900</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹81,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹79,900</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹79,900</div>
+                        <a href="https://amzn.in/d/cWpzzM1" class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OnePlus Nord 3 5G -->
+            <div class="product-card" data-brand="oneplus">
+                <div class="product-image">
+                    <img src="D:\price\mobile9.jpg" alt="OnePlus Nord 3 5G">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">OnePlus Nord 3 5G</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.4</div>
+                        <div class="reviews">(1,087 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.74" Fluid AMOLED, 120Hz</div>
+                        <div>50MP + 8MP + 2MP triple camera</div>
+                        <div>Dimensity 9000, 16GB RAM</div>
+                        <div>5000mAh battery, 80W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹33,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹32,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹33,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹32,999</div>
+                        <a href="https://dl.flipkart.com/s/nUsJUYNNNN" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Redmi Note 12 Pro+ 5G -->
+            <div class="product-card" data-brand="xiaomi">
+                <div class="product-image">
+                    <img src="D:\price\mobile13.jpg" alt="Redmi Note 12 Pro+ 5G">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Redmi Note 12 Pro+ 5G</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.3</div>
+                        <div class="reviews">(2,456 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.67" AMOLED, 120Hz</div>
+                        <div>200MP + 8MP + 2MP triple camera</div>
+                        <div>Dimensity 1080, 8GB RAM</div>
+                        <div>5000mAh battery, 120W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹29,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹31,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹32,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹29,999</div>
+                        <a href="https://amzn.in/d/7MF1Y4J" class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realme 11 Pro+ -->
+            <div class="product-card" data-brand="realme">
+                <div class="product-image">
+                    <img src="D:\price\mobile20.jpg" alt="Realme 11 Pro+">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Realme 11 Pro+</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.2</div>
+                        <div class="reviews">(1,876 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.7" AMOLED, 120Hz</div>
+                        <div>200MP + 8MP + 2MP triple camera</div>
+                        <div>Dimensity 7050, 12GB RAM</div>
+                        <div>5000mAh battery, 100W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹27,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹26,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">croma</div>
+                        <div class="price no-data">Not available</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹26,999</div>
+                        <a href="https://dl.flipkart.com/s/nUfxs9NNNN" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samsung Galaxy A54 5G -->
+            <div class="product-card" data-brand="samsung">
+                <div class="product-image">
+                    <img src="D:\price\mobile1.jpg" alt="Samsung Galaxy A54 5G">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Samsung Galaxy A54 5G</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.5</div>
+                        <div class="reviews">(3,421 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.4" Super AMOLED, 120Hz</div>
+                        <div>50MP + 12MP + 5MP triple camera</div>
+                        <div>Exynos 1380, 8GB RAM</div>
+                        <div>5000mAh battery, 25W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹36,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹35,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price lowest-price">₹34,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹34,990</div>
+                        <a href="https://www.croma.com/samsung-galaxy-a54-5g-8gb-ram-256gb-awesome-violet-/p/270492" class="view-site-btn" target="_blank">View on Chroma</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iPhone 14 -->
+            <div class="product-card" data-brand="apple">
+                <div class="product-image">
+                    <img src="D:\price\mobile7.jpg" alt="iPhone 14">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">iPhone 14</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <div class="rating-value">4.7</div>
+                        <div class="reviews">(5,321 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.1" Super Retina XDR, 60Hz</div>
+                        <div>12MP + 12MP dual camera</div>
+                        <div>A15 Bionic, 6GB RAM</div>
+                        <div>3279mAh battery, 20W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹61,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹59,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹61,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹59,999</div>
+                        <a href="https://dl.flipkart.com/s/KIt4BEuuuN" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OnePlus 10R 5G -->
+            <div class="product-card" data-brand="oneplus">
+                <div class="product-image">
+                    <img src="D:\price\mobile12.jpg" alt="OnePlus 10R 5G">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">OnePlus 10R 5G</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.3</div>
+                        <div class="reviews">(2,109 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.7" Fluid AMOLED, 120Hz</div>
+                        <div>50MP + 8MP + 2MP triple camera</div>
+                        <div>Dimensity 8100, 12GB RAM</div>
+                        <div>5000mAh battery, 150W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹34,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹34,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price lowest-price">₹32,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹32,990</div>
+                        <a href="https://www.croma.com/oneplus-10r-5g-8gb-ram-128gb-forest-green-/p/252418" class="view-site-btn" target="_blank">View on Chroma</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Redmi 12 5G -->
+            <div class="product-card" data-brand="xiaomi">
+                <div class="product-image">
+                    <img src="D:\price\mobile16.jpg" alt="Redmi 12 5G">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Redmi 12 5G</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.1</div>
+                        <div class="reviews">(4,567 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.79" IPS LCD, 90Hz</div>
+                        <div>50MP + 2MP dual camera</div>
+                        <div>Snapdragon 4 Gen 2, 6GB RAM</div>
+                        <div>5000mAh battery, 18W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹13,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹12,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price no-data">Not available</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹12,999</div>
+                        <a href="https://dl.flipkart.com/s/nUL9EONNNN" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realme Narzo 60 Pro -->
+            <div class="product-card" data-brand="realme">
+                <div class="product-image">
+                    <img src="D:\price\mobile19.jpg" alt="Realme Narzo 60 Pro">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Realme Narzo 60 Pro</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.0</div>
+                        <div class="reviews">(1,234 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.7" AMOLED, 120Hz</div>
+                        <div>100MP + 8MP + 2MP triple camera</div>
+                        <div>Dimensity 7050, 12GB RAM</div>
+                        <div>5000mAh battery, 67W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹23,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price lowest-price">₹22,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹23,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹22,999</div>
+                        <a href="https://dl.flipkart.com/s/nUldT0NNNN" class="view-site-btn" target="_blank">View on Flipkart</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Samsung Galaxy M34 5G -->
+            <div class="product-card" data-brand="samsung">
+                <div class="product-image">
+                    <img src="D:\price\mobile4.jpg" alt="Samsung Galaxy M34 5G">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Samsung Galaxy M34 5G</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.2</div>
+                        <div class="reviews">(2,987 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.5" Super AMOLED, 120Hz</div>
+                        <div>50MP + 8MP + 2MP triple camera</div>
+                        <div>Exynos 1280, 8GB RAM</div>
+                        <div>6000mAh battery, 25W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹18,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹19,499</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹19,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹18,999</div>
+                        <a href="https://amzn.in/d/hafS0gx" class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- iPhone 13 -->
+            <div class="product-card" data-brand="apple">
+                <div class="product-image">
+                    <img src="D:\price\mobile8.jpg" alt="iPhone 13">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">iPhone 13</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <div class="rating-value">4.8</div>
+                        <div class="reviews">(8,765 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.1" Super Retina XDR, 60Hz</div>
+                        <div>12MP + 12MP dual camera</div>
+                        <div>A15 Bionic, 4GB RAM</div>
+                        <div>3240mAh battery, 20W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹49,990</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹52,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price no-data">Not available</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹49,990</div>
+                        <a href="https://amzn.in/d/jke4ZPE" class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OnePlus Nord CE 3 Lite -->
+            <div class="product-card" data-brand="oneplus">
+                <div class="product-image">
+                    <img src="D:\price\mobile11.jpg" alt="OnePlus Nord CE 3 Lite">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">OnePlus Nord CE 3 Lite</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.0</div>
+                        <div class="reviews">(3,456 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.72" IPS LCD, 120Hz</div>
+                        <div>108MP + 2MP + 2MP triple camera</div>
+                        <div>Snapdragon 695, 8GB RAM</div>
+                        <div>5000mAh battery, 67W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹19,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹20,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price no-data">Not available</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹19,999</div>
+                        <a href="https://amzn.in/d/9mSNRsV" class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Poco X5 Pro -->
+            <div class="product-card" data-brand="xiaomi">
+                <div class="product-image">
+                    <img src="D:\price\mobile14.jpg" alt="Poco X5 Pro">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Poco X5 Pro</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.2</div>
+                        <div class="reviews">(3,210 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.67" AMOLED, 120Hz</div>
+                        <div>108MP + 8MP + 2MP triple camera</div>
+                        <div>Snapdragon 778G, 8GB RAM</div>
+                        <div>5000mAh battery, 67W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price">₹22,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹22,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price lowest-price">₹21,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹21,990</div>
+                        <a href="https://www.chromaindia.com/poco-x5-pro.html" class="view-site-btn" target="_blank">View on Chroma</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Realme C55 -->
+            <div class="product-card" data-brand="realme">
+                <div class="product-image">
+                    <img src="D:\price\mobile18.jpg" alt="Realme C55">
+                </div>
+                <div class="product-details">
+                    <div class="product-title">Realme C55</div>
+                    <div class="product-rating">
+                        <div class="stars">★★★★☆</div>
+                        <div class="rating-value">4.0</div>
+                        <div class="reviews">(5,432 reviews)</div>
+                    </div>
+                    <div class="product-specs">
+                        <div>6.72" IPS LCD, 90Hz</div>
+                        <div>64MP + 2MP dual camera</div>
+                        <div>Helio G88, 6GB RAM</div>
+                        <div>5000mAh battery, 33W charging</div>
+                    </div>
+                </div>
+                <div class="product-price-comparison">
+                    <div class="price-row">
+                        <div class="retailer">Amazon</div>
+                        <div class="price lowest-price">₹10,999</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Flipkart</div>
+                        <div class="price">₹11,499</div>
+                    </div>
+                    <div class="price-row">
+                        <div class="retailer">Croma</div>
+                        <div class="price">₹11,990</div>
+                    </div>
+                    <div class="best-deal">
+                        <div class="best-price">Best Price: ₹10,999</div>
+                        <a href="https://amzn.in/d/3GqHQuk" class="view-site-btn" target="_blank">View on Amazon</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update the last updated time
+        document.getElementById('update-time').textContent = new Date().toLocaleString();
+        
+        // Filter functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const productCards = document.querySelectorAll('.product-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const brand = button.dataset.brand;
+                
+                // Show/hide products based on filter
+                productCards.forEach(card => {
+                    if (brand === 'all' || card.dataset.brand === brand) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            productCards.forEach(card => {
+                const title = card.querySelector('.product-title').textContent.toLowerCase();
+                const specs = card.querySelector('.product-specs').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || specs.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+        
+        // Shuffle products for random order
+        const productContainer = document.getElementById('product-container');
+        for (let i = productContainer.children.length; i >= 0; i--) {
+            productContainer.appendChild(productContainer.children[Math.random() * i | 0]);
+        }
+    </script>
+</body>
+</html>

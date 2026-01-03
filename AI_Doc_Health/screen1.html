@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Prediction | Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Gradient Background -->
+    <div class="bg" style="
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+        background-size: 400% 400%;
+        animation: gradient s ease infinite;
+        z-index: -1;
+    "></div>
+
+    <!-- Main Content -->
+    <div style="
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        color: white;
+        text-align: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    ">
+        <!-- Your Logo/Name -->
+        <div style="margin-bottom: 30px;">
+            <h1 style="font-size: 2.5rem; margin-bottom: 5px; text-shadow: 0 2px 5px rgba(0,0,0,0.3);">
+                <i class="fas fa-heartbeat" style="margin-right: 10px;"></i>AI DOC HEALTH
+            </h1>
+            <p style="opacity: 0.9; font-size: 1.1rem;">by Csd Boys</p>
+        </div>
+
+        <!-- Website Description -->
+        <div style="
+            max-width: 700px;
+            background-color: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        ">
+            <h2 style="margin-top: 0;">AI-Powered Symptom Analysis</h2>
+            <p style="line-height: 1.6; font-size: 1.1rem;">
+                Our advanced system helps you understand potential health conditions based on your symptoms. 
+                Get instant insights while waiting for professional medical advice.
+            </p>
+            <div style="display: flex; justify-content: center; gap: 15px; margin-top: 20px;">
+                <div style="text-align: center;">
+                    <i class="fas fa-bolt" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>Fast Analysis</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>Privacy Focused</p>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-brain" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>AI-Driven</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Next Button -->
+        <a href="http://127.0.0.1:5500/AI_Doc_Health/screen2.html" style="
+            background-color: white;
+            color: #23a6d5;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        ">
+            Get Started <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- Animated Gradient Background Script -->
+    <script>
+        // Gradient animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const bg = document.querySelector('.bg');
+            bg.style.animation = 'gradient 15s ease infinite';
+        });
+    </script>
+    <style>
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</body>
+</html>

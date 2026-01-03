@@ -1,0 +1,660 @@
+ <!-- Background video -->
+ <video id="bg-video" autoplay muted loop>
+    <source src="7f2bf1af10bc4af63278a9d9003f4bec.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cae;
+            --accent-color: #ff7e5f;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+            background-image: url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-blend-mode: overlay;
+            background-color: rgba(245, 247, 250, 0.9);
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #4a6fa5, #6b8cae, #ff7e5f);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            right: 25%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Symptom Selection Area */
+        .symptom-selector {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .symptom-selector::before {
+            content: "✚";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 2rem;
+            color: rgba(74, 111, 165, 0.1);
+            z-index: 0;
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        #symptom-search {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+            background-color: rgba(255,255,255,0.8);
+        }
+
+        #symptom-search:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+            background-color: white;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+            z-index: 2;
+        }
+
+        /* Symptom Categories */
+        .category-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .category-tab {
+            padding: 0.5rem 1rem;
+            background: var(--light-color);
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-tab:hover {
+            background: #e2e6ea;
+            transform: translateY(-2px);
+        }
+
+        .category-tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Symptom List */
+        .symptom-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 0.5rem;
+            position: relative;
+        }
+
+        .symptom-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            background: var(--light-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .symptom-item:hover {
+            background: #e2e6ea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .symptom-item.selected {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .symptom-checkbox {
+            margin-right: 0.8rem;
+            accent-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        /* Selected Symptoms */
+        .selected-symptoms {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .selected-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .selected-title {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .clear-btn:hover {
+            text-decoration: underline;
+            background: rgba(255, 126, 95, 0.1);
+        }
+
+        .selected-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            min-height: 50px;
+            align-items: center;
+        }
+
+        .selected-tag {
+            display: flex;
+            align-items: center;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .selected-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        .remove-tag {
+            background: none;
+            border: none;
+            color: white;
+            margin-left: 0.5rem;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            background: #3a5a8c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary::after {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover::after {
+            right: 15px;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--light-color);
+            transform: translateY(-2px);
+        }
+
+        /* Pulse animation for important elements */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+                margin: 1rem;
+            }
+            
+            .symptom-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Symptom Checker</h1>
+            <p class="subtitle">Select your symptoms to get health information</p>
+        </header>
+
+        <div class="symptom-selector">
+            <div class="search-container">
+                <input type="text" id="symptom-search" placeholder="Search for symptoms...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="category-tabs">
+                <button class="category-tab active" data-category="all">All</button>
+                <button class="category-tab" data-category="heart">Heart</button>
+                <button class="category-tab" data-category="diabetes">Diabetes</button>
+                <button class="category-tab" data-category="cancer">Cancer</button>
+                <button class="category-tab" data-category="stomach">Stomach Pain</button>
+                <button class="category-tab" data-category="malaria">Malaria</button>
+                <button class="category-tab" data-category="typhoid">Typhoid</button>
+            </div>
+
+            <div class="symptom-list">
+                <!-- Heart Symptoms -->
+                <div class="symptom-item" data-categories="heart">
+                    <input type="checkbox" id="chest-pain" class="symptom-checkbox">
+                    <label for="chest-pain">Chest pain</label>
+                </div>
+                <div class="symptom-item" data-categories="heart">
+                    <input type="checkbox" id="shortness-breath" class="symptom-checkbox">
+                    <label for="shortness-breath">Shortness of breath</label>
+                </div>
+                <div class="symptom-item" data-categories="heart">
+                    <input type="checkbox" id="palpitations" class="symptom-checkbox">
+                    <label for="palpitations">Palpitations</label>
+                </div>
+                <div class="symptom-item" data-categories="heart">
+                    <input type="checkbox" id="swelling-legs" class="symptom-checkbox">
+                    <label for="swelling-legs">Swelling in legs</label>
+                </div>
+                <div class="symptom-item" data-categories="heart">
+                    <input type="checkbox" id="fatigue-heart" class="symptom-checkbox">
+                    <label for="fatigue-heart">Extreme fatigue</label>
+                </div>
+
+                <!-- Diabetes Symptoms -->
+                <div class="symptom-item" data-categories="diabetes">
+                    <input type="checkbox" id="excessive-thirst" class="symptom-checkbox">
+                    <label for="excessive-thirst">Excessive thirst</label>
+                </div>
+                <div class="symptom-item" data-categories="diabetes">
+                    <input type="checkbox" id="frequent-urination" class="symptom-checkbox">
+                    <label for="frequent-urination">Frequent urination</label>
+                </div>
+                <div class="symptom-item" data-categories="diabetes">
+                    <input type="checkbox" id="blurred-vision" class="symptom-checkbox">
+                    <label for="blurred-vision">Blurred vision</label>
+                </div>
+                <div class="symptom-item" data-categories="diabetes">
+                    <input type="checkbox" id="slow-healing" class="symptom-checkbox">
+                    <label for="slow-healing">Slow healing wounds</label>
+                </div>
+                <div class="symptom-item" data-categories="diabetes">
+                    <input type="checkbox" id="numbness" class="symptom-checkbox">
+                    <label for="numbness">Numbness in hands/feet</label>
+                </div>
+
+                <!-- Cancer Symptoms -->
+                <div class="symptom-item" data-categories="cancer">
+                    <input type="checkbox" id="unexplained-weight-loss" class="symptom-checkbox">
+                    <label for="unexplained-weight-loss">Unexplained weight loss</label>
+                </div>
+                <div class="symptom-item" data-categories="cancer">
+                    <input type="checkbox" id="persistent-cough" class="symptom-checkbox">
+                    <label for="persistent-cough">Persistent cough</label>
+                </div>
+                <div class="symptom-item" data-categories="cancer">
+                    <input type="checkbox" id="lump" class="symptom-checkbox">
+                    <label for="lump">Unusual lump</label>
+                </div>
+                <div class="symptom-item" data-categories="cancer">
+                    <input type="checkbox" id="blood-cough" class="symptom-checkbox">
+                    <label for="blood-cough">Coughing blood</label>
+                </div>
+                <div class="symptom-item" data-categories="cancer">
+                    <input type="checkbox" id="night-sweats" class="symptom-checkbox">
+                    <label for="night-sweats">Night sweats</label>
+                </div>
+
+                <!-- Stomach Pain Symptoms -->
+                <div class="symptom-item" data-categories="stomach">
+                    <input type="checkbox" id="abdominal-pain" class="symptom-checkbox">
+                    <label for="abdominal-pain">Abdominal pain</label>
+                </div>
+                <div class="symptom-item" data-categories="stomach">
+                    <input type="checkbox" id="bloating" class="symptom-checkbox">
+                    <label for="bloating">Bloating</label>
+                </div>
+                <div class="symptom-item" data-categories="stomach">
+                    <input type="checkbox" id="heartburn" class="symptom-checkbox">
+                    <label for="heartburn">Heartburn</label>
+                </div>
+                <div class="symptom-item" data-categories="stomach">
+                    <input type="checkbox" id="diarrhea" class="symptom-checkbox">
+                    <label for="diarrhea">Diarrhea</label>
+                </div>
+                <div class="symptom-item" data-categories="stomach">
+                    <input type="checkbox" id="constipation" class="symptom-checkbox">
+                    <label for="constipation">Constipation</label>
+                </div>
+
+                <!-- Malaria Symptoms -->
+                <div class="symptom-item" data-categories="malaria">
+                    <input type="checkbox" id="high-fever" class="symptom-checkbox">
+                    <label for="high-fever">High fever (cyclic)</label>
+                </div>
+                <div class="symptom-item" data-categories="malaria">
+                    <input type="checkbox" id="chills-malaria" class="symptom-checkbox">
+                    <label for="chills-malaria">Severe chills</label>
+                </div>
+                <div class="symptom-item" data-categories="malaria">
+                    <input type="checkbox" id="sweating-malaria" class="symptom-checkbox">
+                    <label for="sweating-malaria">Profuse sweating</label>
+                </div>
+                <div class="symptom-item" data-categories="malaria">
+                    <input type="checkbox" id="headache-malaria" class="symptom-checkbox">
+                    <label for="headache-malaria">Severe headache</label>
+                </div>
+                <div class="symptom-item" data-categories="malaria">
+                    <input type="checkbox" id="nausea-malaria" class="symptom-checkbox">
+                    <label for="nausea-malaria">Nausea/vomiting</label>
+                </div>
+                <div class="symptom-item" data-categories="malaria">
+                    <input type="checkbox" id="muscle-pain" class="symptom-checkbox">
+                    <label for="muscle-pain">Muscle pain</label>
+                </div>
+
+                <!-- Typhoid Symptoms -->
+                <div class="symptom-item" data-categories="typhoid">
+                    <input type="checkbox" id="fever-typhoid" class="symptom-checkbox">
+                    <label for="fever-typhoid">Prolonged high fever</label>
+                </div>
+                <div class="symptom-item" data-categories="typhoid">
+                    <input type="checkbox" id="weakness-typhoid" class="symptom-checkbox">
+                    <label for="weakness-typhoid">Weakness/fatigue</label>
+                </div>
+                <div class="symptom-item" data-categories="typhoid">
+                    <input type="checkbox" id="stomach-pain" class="symptom-checkbox">
+                    <label for="stomach-pain">Stomach pain</label>
+                </div>
+                <div class="symptom-item" data-categories="typhoid">
+                    <input type="checkbox" id="headache-typhoid" class="symptom-checkbox">
+                    <label for="headache-typhoid">Headache</label>
+                </div>
+                <div class="symptom-item" data-categories="typhoid">
+                    <input type="checkbox" id="rash-typhoid" class="symptom-checkbox">
+                    <label for="rash-typhoid">Rose-colored rash</label>
+                </div>
+                <div class="symptom-item" data-categories="typhoid">
+                    <input type="checkbox" id="loss-appetite" class="symptom-checkbox">
+                    <label for="loss-appetite">Loss of appetite</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="selected-symptoms">
+            <div class="selected-header">
+                <h3 class="selected-title">Selected Symptoms</h3>
+                <button class="clear-btn">Clear All</button>
+            </div>
+            <div class="selected-list">
+                <!-- Selected symptoms will appear here -->
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button onclick="location.href='http://127.0.0.1:5500/AI_Doc_Health/screen2.html'" class="btn btn-outline">Back</button>
+            <button onclick="location.href='http://127.0.0.1:5500/AI_Doc_Health/screen4.html'" class="btn btn-primary pulse">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Basic interactivity
+        document.querySelectorAll('.symptom-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                // Don't toggle if the click was directly on the checkbox
+                if (e.target.tagName !== 'INPUT') {
+                    const checkbox = this.querySelector('.symptom-checkbox');
+                    checkbox.checked = !checkbox.checked;
+                    this.classList.toggle('selected', checkbox.checked);
+                    updateSelectedSymptoms();
+                }
+            });
+        });
+
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelector('.category-tab.active').classList.remove('active');
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                filterSymptoms(category);
+            });
+        });
+
+        function filterSymptoms(category) {
+            const allSymptoms = document.querySelectorAll('.symptom-item');
+            
+            allSymptoms.forEach(item => {
+                const itemCategories = item.getAttribute('data-categories');
+                
+                if (category === 'all' || itemCategories.includes(category)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        document.querySelector('.clear-btn').addEventListener('click', function() {
+            document.querySelectorAll('.symptom-checkbox').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            document.querySelectorAll('.symptom-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            document.querySelector('.selected-list').innerHTML = '';
+        });
+
+        function updateSelectedSymptoms() {
+            const selectedList = document.querySelector('.selected-list');
+            selectedList.innerHTML = '';
+            
+            document.querySelectorAll('.symptom-checkbox:checked').forEach(checkbox => {
+                const symptomName = checkbox.nextElementSibling.textContent;
+                const tag = document.createElement('div');
+                tag.className = 'selected-tag';
+                tag.innerHTML = `
+                    ${symptomName}
+                    <button class="remove-tag">×</button>
+                `;
+                selectedList.appendChild(tag);
+                
+                // Add event listener to new remove button
+                tag.querySelector('.remove-tag').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    checkbox.checked = false;
+                    checkbox.closest('.symptom-item').classList.remove('selected');
+                    tag.remove();
+                });
+            });
+        }
+
+        // Initialize symptom checkboxes with data attributes
+        document.querySelectorAll('.symptom-checkbox').forEach(checkbox => {
+            const symptomName = checkbox.nextElementSibling.textContent;
+            checkbox.setAttribute('data-symptom', symptomName);
+        });
+
+        // Initialize with all symptoms showing
+        filterSymptoms('all');
+    </script>
+</body>
+</html>

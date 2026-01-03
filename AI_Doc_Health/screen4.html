@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Awareness & Prevention</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2e86ab;
+            --secondary: #a23b72;
+            --accent: #f18f01;
+            --light: #f7f7f7;
+            --dark: #333;
+            --success: #3a7d44;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+        
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Button Container */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 3rem 0;
+        }
+        
+        section {
+            margin-bottom: 4rem;
+            background-color: white;
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent);
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Diabetes Types Grid */
+        .diabetes-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .type-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--accent);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .type-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Prevention Tips */
+        .prevention-tips {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .tip-card {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .tip-icon {
+            font-size: 1.5rem;
+            color: var(--success);
+            flex-shrink: 0;
+        }
+        
+        /* Doctors Section */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .doctor-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .doctor-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .doctor-info {
+            padding: 1.5rem;
+        }
+        
+        .doctor-name {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .doctor-specialty {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .doctor-contact {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .contact-icon {
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+        
+        /* Call to Action */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin: 3rem 0;
+            border-radius: 8px;
+        }
+        
+        .cta h2 {
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta h2::after {
+            background-color: var(--accent);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #e67e00;
+            transform: translateY(-3px);
+        }
+        
+        /* New Prescription Button Styles */
+        .prescription-btn {
+            display: inline-block;
+            background-color: var(--success);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .prescription-btn:hover {
+            background-color: #2d6a36;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(58, 125, 68, 0.4);
+        }
+        
+        .prescription-btn::after {
+            content: "→";
+            position: absolute;
+            right: -20px;
+            transition: all 0.3s;
+            opacity: 0;
+        }
+        
+        .prescription-btn:hover::after {
+            right: 15px;
+            opacity: 1;
+        }
+        
+        .prescription-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Pulse animation */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(58, 125, 68, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(58, 125, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(58, 125, 68, 0);
+            }
+        }
+        
+        .prescription-btn.pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Diabetes Awareness</h1>
+            <p class="tagline">Empowering you with knowledge for better health</p>
+            <div class="button-container">
+                <a href="#doctors" class="btn">Find a Specialist</a>
+                <a href="http://127.0.0.1:5500/AI_Doc_Health/screen5.html" class="prescription-btn pulse">Prescription Services</a>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">DiabetesCare</a>
+            <ul class="nav-links">
+                <li><a href="#about">About Diabetes</a></li>
+                <li><a href="#causes">Causes</a></li>
+                <li><a href="#prevention">Prevention</a></li>
+                <li><a href="#doctors">Doctors</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="main-content container">
+        <section id="about">
+            <h2>About Diabetes</h2>
+            <p>Diabetes is a chronic health condition that affects how your body turns food into energy. When you have diabetes, your body either doesn't make enough insulin or can't use the insulin it makes as well as it should.</p>
+            
+            <div class="diabetes-types">
+                <div class="type-card">
+                    <h3>Type 1 Diabetes</h3>
+                    <p>An autoimmune condition where the body attacks insulin-producing cells in the pancreas. It's usually diagnosed in children and young adults, and requires daily insulin administration.</p>
+                </div>
+                
+                <div class="type-card">
+                    <h3>Type 2 Diabetes</h3>
+                    <p>The most common form where the body doesn't use insulin properly. It develops over many years and is usually diagnosed in adults, though increasingly seen in children.</p>
+                </div>
+                
+                <div class="type-card">
+                    <h3>Gestational Diabetes</h3>
+                    <p>Develops in pregnant women who have never had diabetes. It usually goes away after the baby is born but increases risk for type 2 diabetes later in life.</p>
+                </div>
+            </div>
+            
+            <h3>Symptoms to Watch For</h3>
+            <ul>
+                <li>Increased thirst and frequent urination</li>
+                <li>Extreme fatigue</li>
+                <li>Blurred vision</li>
+                <li>Slow-healing sores</li>
+                <li>Unexplained weight loss (Type 1)</li>
+                <li>Tingling or numbness in hands/feet (Type 2)</li>
+            </ul>
+        </section>
+        
+        <section id="causes">
+            <h2>Causes of Diabetes</h2>
+            
+            <h3>Type 1 Diabetes Causes</h3>
+            <p>The exact cause is unknown, but likely involves:</p>
+            <ul>
+                <li>Genetic predisposition</li>
+                <li>Autoimmune destruction of insulin-producing cells</li>
+                <li>Possible environmental triggers (viruses, diet)</li>
+            </ul>
+            
+            <h3>Type 2 Diabetes Causes</h3>
+            <p>Develops due to a combination of factors:</p>
+            <ul>
+                <li>Insulin resistance</li>
+                <li>Genetics and family history</li>
+                <li>Obesity and physical inactivity</li>
+                <li>Age (risk increases after 45)</li>
+                <li>High blood pressure</li>
+                <li>Abnormal cholesterol levels</li>
+            </ul>
+            
+            <h3>Gestational Diabetes Causes</h3>
+            <p>Occurs due to hormonal changes during pregnancy that affect insulin's effectiveness, combined with pre-existing risk factors.</p>
+        </section>
+        
+        <section id="prevention">
+            <h2>Prevention & Management</h2>
+            <p>While type 1 diabetes cannot be prevented, type 2 diabetes and gestational diabetes can often be prevented or delayed with healthy lifestyle changes.</p>
+            
+            <div class="prevention-tips">
+                <div class="tip-card">
+                    <span class="tip-icon">✓</span>
+                    <div>
+                        <h3>Healthy Eating</h3>
+                        <p>Focus on whole foods, fiber-rich carbohydrates, lean proteins, and healthy fats. Limit processed foods and added sugars.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <span class="tip-icon">✓</span>
+                    <div>
+                        <h3>Regular Exercise</h3>
+                        <p>Aim for at least 150 minutes of moderate activity per week. Even small amounts of activity help.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <span class="tip-icon">✓</span>
+                    <div>
+                        <h3>Weight Management</h3>
+                        <p>Losing just 5-10% of body weight can significantly reduce diabetes risk if overweight.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <span class="tip-icon">✓</span>
+                    <div>
+                        <h3>Regular Check-ups</h3>
+                        <p>Monitor blood sugar levels, especially if you have prediabetes or risk factors.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <span class="tip-icon">✓</span>
+                    <div>
+                        <h3>Stress Management</h3>
+                        <p>Chronic stress can affect blood sugar levels. Practice relaxation techniques.</p>
+                    </div>
+                </div>
+                
+                <div class="tip-card">
+                    <span class="tip-icon">✓</span>
+                    <div>
+                        <h3>Quality Sleep</h3>
+                        <p>Aim for 7-9 hours per night. Poor sleep affects insulin sensitivity.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>For Those with Diabetes</h3>
+            <p>Proper management is crucial to prevent complications:</p>
+            <ul>
+                <li>Monitor blood sugar regularly</li>
+                <li>Take medications as prescribed</li>
+                <li>Maintain a diabetes meal plan</li>
+                <li>Stay active</li>
+                <li>Attend regular medical check-ups</li>
+                <li>Manage other health conditions (blood pressure, cholesterol)</li>
+            </ul>
+        </section>
+        
+        <section id="doctors">
+            <h2>Diabetes Specialists</h2>
+            <p>Consult with these experienced endocrinologists and diabetes specialists for personalized care:</p>
+            
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Sarah Johnson</h3>
+                        <span class="doctor-specialty">Endocrinologist</span>
+                        <p>Specializes in type 1 diabetes management and advanced insulin therapies with 15 years of experience.</p>
+                        <div class="doctor-contact">
+                            <div class="contact-item">
+                                <span class="contact-icon">🏥</span>
+                                <span>City Diabetes Center</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span>(555) 123-4567</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1622253692010-333f2da6031d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Michael Chen</h3>
+                        <span class="doctor-specialty">Diabetologist</span>
+                        <p>Focuses on lifestyle interventions for type 2 diabetes prevention and reversal.</p>
+                        <div class="doctor-contact">
+                            <div class="contact-item">
+                                <span class="contact-icon">🏥</span>
+                                <span>Metro Health Institute</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span>(555) 234-5678</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="doctor-card">
+                    <div class="doctor-img" style="background-image: url('https://images.unsplash.com/photo-1594824476967-48c8b964273f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60');"></div>
+                    <div class="doctor-info">
+                        <h3 class="doctor-name">Dr. Amanda Rodriguez</h3>
+                        <span class="doctor-specialty">Pediatric Endocrinologist</span>
+                        <p>Specializes in diabetes care for children and adolescents.</p>
+                        <div class="doctor-contact">
+                            <div class="contact-item">
+                                <span class="contact-icon">🏥</span>
+                                <span>Children's Diabetes Center</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📞</span>
+                                <span>(555) 345-6789</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="cta">
+            <h2>Take Control of Your Health Today</h2>
+            <p>Whether you're at risk, newly diagnosed, or managing diabetes, we're here to help.</p>
+            <div class="button-container">
+                <a href="#doctors" class="btn">Schedule a Consultation</a>
+                <a href="http://127.0.0.1:5500/AI_Doc_Health/screen5.html" class="prescription-btn">Prescription Services</a>
+            </div>
+        </div>
+        
+        <section id="resources">
+            <h2>Additional Resources</h2>
+            <ul>
+                <li><strong>American Diabetes Association:</strong> <a href="https://www.diabetes.org" target="_blank">www.diabetes.org</a></li>
+                <li><strong>National Institute of Diabetes and Digestive and Kidney Diseases:</strong> <a href="https://www.niddk.nih.gov" target="_blank">www.niddk.nih.gov</a></li>
+                <li><strong>Diabetes Education Programs:</strong> Many hospitals offer diabetes self-management education</li>
+                <li><strong>Support Groups:</strong> Connect with others managing diabetes in your community</li>
+            </ul>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-column">
+                <h3>DiabetesCare</h3>
+                <p>Providing reliable information and resources for diabetes prevention, management, and care since 2010.</p>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#about">About Diabetes</a></li>
+                    <li><a href="#causes">Causes</a></li>
+                    <li><a href="#prevention">Prevention</a></li>
+                    <li><a href="#doctors">Find a Doctor</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul class="footer-links">
+                    <li>Email: info@diabetescare.org</li>
+                    <li>Phone: (555) 987-6543</li>
+                    <li>Address: 123 Health Way, Medical City</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container copyright">
+            <p>&copy; 2023 DiabetesCare. All rights reserved. This information is not intended as medical advice.</p>
+        </div>
+    </footer>
+</body>
+</html>
